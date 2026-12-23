@@ -1,59 +1,70 @@
 *This project has been created as part of the 42 curriculum by mchati.*
 
+# push_swap
+
 ## Description
-The **Push_swap** project is a very simple algorithm project: data must be sorted. You have at your disposal a set of integer values, two stacks (Stack A and Stack B), and a set of instructions to manipulate both stacks.
 
-The goal is to write a program in C called `push_swap` which calculates and displays on the standard output the smallest program, made of Push swap language instructions, that sorts the integers received as arguments.
+**push_swap** is a 42 algorithm project: sort a stack of integers using only two stacks (**Stack A** and **Stack B**) and a limited set of instructions (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`).
 
-This project helps you understand sorting algorithms, stack data structures, and algorithmic complexity (Big O notation).
+The program takes a list of integers as arguments and prints on standard output the smallest sequence of operations that sorts the numbers in ascending order in Stack A.
+
+This project covers sorting algorithms, stack data structures, and algorithmic complexity (Big O notation).
+
+### Algorithm
+
+- Small stacks are handled with dedicated sorting routines (`sort_three`, `sort_five`).
+- Larger inputs use the **butterfly** algorithm: values are indexed by rank and pushed from Stack A to Stack B in chunks, then merged back to Stack A in sorted order.
+- The mandatory program parses and validates input (`ft_atoi`, `ft_split`, duplicate and numeric checks).
+- A **bonus checker** reads instructions from standard input and verifies whether they correctly sort the given arguments (using `get_next_line`).
 
 ## Instructions
 
+### Compilation
 
-### 1. Compilation
-
-To compile the mandatory part (Push_swap):
 ```bash
+# Mandatory part (push_swap)
 make
 
-To compile the bonus part (Checker):
+# Bonus part (checker)
 make bonus
 
-To remove object files:
+# Remove object files
 make clean
 
-To remove everything (binaries and objects):
+# Remove binaries and object files
 make fclean
+```
 
-2. Execution
-Running Push_swap: Give it a list of numbers to sort.
+### Execution
+
+Run `push_swap` with a list of integers:
+
+```bash
 ./push_swap 4 10 1 3
+```
 
-Running the Checker (Bonus): Pipe the output of push_swap into
-ARG="4 10 1 3"; ./push_swap $ARG | ./checker $ARG
+Run the bonus checker by piping the output of `push_swap` into it:
 
-If it displays "OK", the list is sorted. If it displays "KO", it is not sorted.
+```bash
+ARG="4 10 1 3"
+./push_swap $ARG | ./checker $ARG
+```
 
-Resources
-References
-Sorting Algorithms: https://www.geeksforgeeks.org/sorting-algorithms/
+If it displays `OK`, the list is sorted; `KO` means the instructions did not sort it.
 
-Stack Data Structure: https://www.tutorialspoint.com/data_structures_algorithms/stack_algorithm.htm
+## Resources
 
-Time Complexity (Big O): https://www.google.com/search?q=https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-167421192b38/
+- [Sorting Algorithms — GeeksforGeeks](https://www.geeksforgeeks.org/sorting-algorithms/)
+- [Stack Data Structure — TutorialsPoint](https://www.tutorialspoint.com/data_structures_algorithms/stack_algorithm.htm)
+- [Big-O Notation — freeCodeCamp](https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-167421192b38/)
+- Peers and 42 subject documentation
 
-
-
-AI Usage
+## AI Usage
 
 I used an AI assistant (Gemini) only as a peer learning tool.
 
-The AI suggested some ideas and general explanations.
-
-I did all the thinking, decisions, and implementation by myself.
-
-I wrote all the code on my own.
-
-The AI did not give solutions or finished work.
-
-The AI was used only to discuss ideas, like working with another student.
+- The AI suggested ideas and gave general explanations.
+- I did all the thinking, decisions, and implementation myself.
+- I wrote all the code on my own.
+- The AI did not give solutions or finished work.
+- The AI was used only to discuss ideas, like working with another student.
